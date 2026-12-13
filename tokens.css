@@ -2,7 +2,7 @@
  *
  * Single source of truth for the visual language shared by every Miai
  * game app (bridge, doudizhu, ...). Apps import this file FIRST, then
- * @miai/ui/chrome.css (+ cards.css for card games), then their own
+ * @miai/ui/chrome.css, then their own
  * styles.css with game-specific tokens and rules.
  */
 
@@ -213,7 +213,7 @@
 
   /* A chart's series: the chart blue and its half, then eight of the colours above. A chart of n kinds takes the first n in this
      order (two kinds: the chart blue and the light grey; three: live too) and stacks them in the order of SERIES_STACK
-     (miai/ui/src/series.ts): the chart blue, its half, button, button's half, live, good's fill, card back, strong border,
+     (src/series.ts): the chart blue, its half, button, button's half, live, good's fill, card back, strong border,
      dark grey, light grey, so a bar reads as one sweep with the grey on top. Neighbours in that order stay apart for
      colour-blind readers; two light ones picked freely do not, so a chart never orders them itself. On one page the
      light grey stands for one thing only (scripts, where the page counts them). Bad is not a series. */

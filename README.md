@@ -34,3 +34,12 @@ font stylesheets. The font notices are under fonts. The three generated CJK
 stylesheets use the pinned Fontsource dependencies.
 
 The repository is under private release review. No npm release has been published.
+
+### Rebuilding the fonts
+
+Run `python fonts/build-cjk.py` after installing the pinned npm dependencies.
+For the suit glyphs and card ranks install fontTools with Brotli, then run
+`python fonts/build-pips.py fonts/miai-pips.woff2` and
+`python fonts/build-rank.py`. The two DejaVu source subsets and their
+license live under `fonts/`. The pips builder also writes an intermediate
+TTF. Only the WOFF2 files and notices ship in the package.
