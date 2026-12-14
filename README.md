@@ -20,6 +20,9 @@ export function App() {
 }
 ```
 
+For data tables, import `@miai/ui/table.css` and use `.dash-table` on the table.
+The host owns column widths and scrolling.
+
 LanguageProvider loads the CJK face for the active language. The two theme
 palettes share the same CSS roles. The game controls include CanvasFrame,
 GamePaneHeader, ActionWithError, CloseButton and StepIcon. Applications own

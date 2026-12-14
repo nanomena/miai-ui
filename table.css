@@ -1,0 +1,36 @@
+/* Shared table rules for dashboards and scrollable lists. */
+:root { --chart-grid: var(--bg-page); }
+
+.dash-table-wrap { overflow-x: auto; }
+.dash-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--type-small-size);
+  font-weight: var(--type-small-weight);
+}
+.dash-table th {
+  text-align: left;
+  font-size: var(--type-small-size);
+  font-weight: var(--type-small-weight);
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+.dash-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--chart-grid);
+  white-space: nowrap;
+}
+.dash-table tr:last-child td { border-bottom: 0; }
+.dash-table td { vertical-align: top; }
+.dash-cell-sub {
+  font-size: var(--type-small-size);
+  font-weight: var(--type-small-weight);
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+.dash-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
