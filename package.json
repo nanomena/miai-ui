@@ -9,6 +9,7 @@
     ".": "./src/design.ts",
     "./tokens.css": "./tokens.css",
     "./chrome.css": "./chrome.css",
+    "./table.css": "./table.css",
     "./tsconfig.base.json": "./tsconfig.base.json"
   },
   "files": [
