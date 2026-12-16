@@ -36,7 +36,7 @@ export function CanvasFrame(props: { portrait: PortraitForm; children: CanvasCon
     document.documentElement.style.setProperty('--canvas-scale', String(layout.scale));
   }, [layout.scale]);
   return (
-    <div className={layout.portrait ? 'canvas-wrap portrait' : 'canvas-wrap'}>
+    <div className={layout.portrait ? 'canvas-wrap portrait' : 'canvas-wrap'} style={{ insetBlock: caption }}>
       <ScaledCanvas layout={layout} className="canvas">{props.children}</ScaledCanvas>
     </div>
   );
