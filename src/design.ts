@@ -1,5 +1,5 @@
 export type { CanvasLayout } from './canvasLayout';
-export { CanvasFrame } from './CanvasFrame';
+export { CanvasCaption, CanvasFrame } from './CanvasFrame';
 export { WheelTravel, arrowMove, replayMoves, replayStops } from './replaySteps';
 export type { ReplayMoves } from './replaySteps';
 export { useHoldToPeek, useReplayInput } from './tableInput';

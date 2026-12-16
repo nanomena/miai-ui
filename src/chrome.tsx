@@ -207,7 +207,7 @@ export function DebugCanvas(props: {
   const frame = React.useRef<HTMLDivElement>(null);
   const box = React.useRef<HTMLDivElement>(null);
   const viewport = props.viewport === 'desktop' ? DESKTOP_WINDOW : props.viewport;
-  const layout = canvasLayout(props.viewport === 'desktop' ? 'none' : props.viewport.portrait, viewport);
+  const layout = canvasLayout(props.viewport === 'desktop' ? 'none' : props.viewport.portrait, viewport, 0);
   const [scale, setScale] = React.useState(1);
   React.useLayoutEffect(() => {
     const el = frame.current!;

@@ -17,28 +17,21 @@ export function ScaledCanvas(props: { layout: CanvasLayout; className: string; c
   );
 }
 
+/** Space reserved at each vertical edge of the desktop window, even with its toolbar hidden. */
+export const CanvasCaption = React.createContext(0);
+
 /** Tables fit a 1280×720 canvas. In taller windows Riichi review, branch and editor pages use
  * a 656px canvas at window width, scrolling when their content is taller than the window. */
 export function CanvasFrame(props: { portrait: PortraitForm; children: CanvasContent }): JSX.Element {
+  const caption = React.useContext(CanvasCaption);
   const [size, setSize] = React.useState(DESKTOP_WINDOW);
   React.useLayoutEffect(() => {
-    // A desktop window may share the top of the viewport with native caption buttons.
-    const { windowControlsOverlay } = navigator as Navigator & {
-      windowControlsOverlay?: EventTarget & { getTitlebarAreaRect(): DOMRect };
-    };
-    const update = () => setSize({
-      width: window.innerWidth,
-      height: window.innerHeight - (windowControlsOverlay?.getTitlebarAreaRect().height ?? 0),
-    });
+    const update = () => setSize({ width: window.innerWidth, height: window.innerHeight });
     update();
     window.addEventListener('resize', update);
-    windowControlsOverlay?.addEventListener('geometrychange', update);
-    return () => {
-      window.removeEventListener('resize', update);
-      windowControlsOverlay?.removeEventListener('geometrychange', update);
-    };
+    return () => window.removeEventListener('resize', update);
   }, []);
-  const layout = canvasLayout(props.portrait, size);
+  const layout = canvasLayout(props.portrait, size, caption);
   React.useLayoutEffect(() => {
     document.documentElement.style.setProperty('--canvas-scale', String(layout.scale));
   }, [layout.scale]);

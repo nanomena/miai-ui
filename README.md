@@ -46,3 +46,10 @@ For the suit glyphs and card ranks install fontTools with Brotli, then run
 `python fonts/build-rank.py`. The two DejaVu source subsets and their
 license live under `fonts/`. The pips builder also writes an intermediate
 TTF. Only the WOFF2 files and notices ship in the package.
+
+## Desktop canvas
+
+Wrap a desktop table in `CanvasCaption.Provider` with the reserved caption height
+in CSS pixels. CanvasFrame reserves that space above and below the content.
+Keep the same value when hiding the controls so the table stays in place.
+Web pages use the full viewport.
