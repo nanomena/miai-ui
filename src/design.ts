@@ -1,3 +1,4 @@
+export { lazyComponent, pageImport } from './pageImport';
 export type { CanvasLayout } from './canvasLayout';
 export { CanvasCaption, CanvasFrame } from './CanvasFrame';
 export { WheelTravel, arrowMove, replayMoves, replayStops } from './replaySteps';

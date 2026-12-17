@@ -20,6 +20,10 @@ export function App() {
 }
 ```
 
+Use `lazyComponent` for components loaded on demand and `pageImport` for other dynamic imports.
+Successful imports are available immediately. A failure reaches the caller on the next animation
+frame so WebKit can discard a document it is replacing during reload.
+
 For data tables, import `@miai/ui/table.css` and use `.dash-table` on the table.
 The host owns column widths and scrolling.
 

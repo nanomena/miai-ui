@@ -9,6 +9,7 @@ import {
   type Language,
 } from './i18n';
 import { uiLabels } from './labels';
+import { pageImport } from './pageImport';
 
 interface LanguageState {
   language: Language;
@@ -38,7 +39,7 @@ export function LanguageProvider(props: { children: React.ReactNode }): JSX.Elem
 
   React.useEffect(() => {
     document.documentElement.lang = language;
-    void CJK_FACES[language]();
+    void pageImport(CJK_FACES[language]());
   }, [language]);
 
   const state = React.useMemo<LanguageState>(() => ({
