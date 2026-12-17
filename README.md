@@ -1,8 +1,18 @@
 # Miai UI
 
-Shared typography, layout, language, themes and controls for Miai applications.
-The package exports TypeScript and React source for bundlers such as Vite.
-Use React 18 and load the two stylesheets in this order.
+Miai UI is the React component library for [Miai](https://miai.moe/).
+It provides game table layouts, shared controls, typography, themes and language selection.
+
+## Use in a React app
+
+Install the package from GitHub in a React 18 project.
+
+```sh
+npm install github:nanomena/miai-ui
+```
+
+The package ships TypeScript and React source for bundlers such as Vite.
+Import the design tokens before the shared styles.
 
 ```tsx
 import '@miai/ui/tokens.css'
@@ -27,9 +37,9 @@ frame so WebKit can discard a document it is replacing during reload.
 For data tables, import `@miai/ui/table.css` and use `.dash-table` on the table.
 The host owns column widths and scrolling.
 
-LanguageProvider loads the CJK face for the active language. The two theme
-palettes share the same CSS roles. The game controls include CanvasFrame,
-GamePaneHeader, ActionWithError, CloseButton and StepIcon. Applications own
+`LanguageProvider` loads the CJK face for the active language. The two theme
+palettes share the same CSS roles. The game controls include `CanvasFrame`,
+`GamePaneHeader`, `ActionWithError`, `CloseButton` and `StepIcon`. Applications own
 navigation destinations, service errors, network traffic and game state.
 
 ## Development
@@ -39,8 +49,6 @@ The build checks the source and emits declarations and JavaScript into dist.
 The package ships source so the consumer's bundler can resolve the dynamic
 font stylesheets. The font notices are under fonts. The three generated CJK
 stylesheets use the pinned Fontsource dependencies.
-
-The repository is under private release review. No npm release has been published.
 
 ### Rebuilding the fonts
 
@@ -54,6 +62,19 @@ TTF. Only the WOFF2 files and notices ship in the package.
 ## Desktop canvas
 
 Wrap a desktop table in `CanvasCaption.Provider` with the reserved caption height
-in CSS pixels. CanvasFrame reserves that space above and below the content.
+in CSS pixels. `CanvasFrame` reserves that space above and below the content.
 Keep the same value when hiding the controls so the table stays in place.
 Web pages use the full viewport.
+
+## Licenses
+
+Copyright © 2026 nanomena
+
+The source code, including TypeScript, CSS and build scripts, is available under the [MIT License](LICENSE).
+The original visual design is available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+When reusing the design, credit [Miai UI by nanomena](https://github.com/nanomena/miai-ui),
+link to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and indicate any changes.
+
+Third-party fonts and glyphs retain their own licenses.
+See the notices for [Golos Text](fonts/OFL.txt), [Noto Sans](fonts/noto-LICENSE.txt)
+and [DejaVu Sans](fonts/dejavu-LICENSE.txt), which supplies the card ranks and suit symbols.
