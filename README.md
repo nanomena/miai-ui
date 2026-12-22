@@ -37,6 +37,10 @@ frame so WebKit can discard a document it is replacing during reload.
 For data tables, import `@miai/ui/table.css` and use `.dash-table` on the table.
 The host owns column widths and scrolling.
 
+`LanguageProvider` uses the player's saved language first. Without one, a link can
+suggest `?lang=en`, `?lang=zh-Hans`, `?lang=zh-Hant` or `?lang=ja`. Other values
+leave browser language detection in effect. Only the picker saves a preference.
+
 `LanguageProvider` loads the CJK face for the active language. The two theme
 palettes share the same CSS roles. The game controls include `CanvasFrame`,
 `GamePaneHeader`, `ActionWithError`, `CloseButton` and `StepIcon`. Applications own

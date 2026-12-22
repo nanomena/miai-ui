@@ -31,11 +31,12 @@ const CJK_FACES: Readonly<Record<Language, () => Promise<unknown>>> = {
 };
 
 /** Owns the page language. Wrap each app's root in it once: it starts from
- * the remembered choice or else the browser's languages, and keeps
+ * the saved choice, link or browser language, in that order, and keeps
  * `<html lang>` (which picks the CJK font stack in tokens.css) and the loaded
  * CJK face in step. */
 export function LanguageProvider(props: { children: React.ReactNode }): JSX.Element {
-  const [language, setLanguage] = React.useState<Language>(() => initialLanguage(document.cookie, navigator.languages));
+  const [language, setLanguage] = React.useState<Language>(() =>
+    initialLanguage(document.cookie, window.location.search, navigator.languages));
 
   React.useEffect(() => {
     document.documentElement.lang = language;
