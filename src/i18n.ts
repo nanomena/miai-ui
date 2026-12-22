@@ -23,8 +23,8 @@ export const LANGUAGE_NAMES: Readonly<Record<Language, string>> = {
  * missing key, a stray key or a mismatched function signature fails `tsc`. */
 export type Catalog<T> = Readonly<Record<Language, T>>;
 
-export function isLanguage(value: string): value is Language {
-  return (LANGUAGES as readonly string[]).includes(value);
+export function isLanguage(value: string | null): value is Language {
+  return value !== null && (LANGUAGES as readonly string[]).includes(value);
 }
 
 /** The first of the browser's preferred languages (BCP 47 tags, most
@@ -49,17 +49,18 @@ export function detectLanguage(preferred: readonly string[]): Language {
  * language; scoped to `.miai.moe` there so one pick covers every game. */
 export const LANGUAGE_COOKIE = 'miai_lang';
 
-/** The remembered choice in a `document.cookie` string, or null when there is
- * none. A value that is not one of our languages counts as none: it can only
- * come from outside this code, and the browser language is the honest answer. */
+/** Only a supported language counts as a remembered choice. */
 export function readChosenLanguage(cookie: string): Language | null {
   const value = readCookie(cookie, LANGUAGE_COOKIE);
-  return value !== null && isLanguage(value) ? value : null;
+  return isLanguage(value) ? value : null;
 }
 
-/** Used by the entry before paint and by the provider on mount. */
-export function initialLanguage(cookie: string, preferred: readonly string[]): Language {
-  return readChosenLanguage(cookie) ?? detectLanguage(preferred);
+/** A link can suggest a language until the player has picked one. */
+export function initialLanguage(cookie: string, search: string, preferred: readonly string[]): Language {
+  const chosen = readChosenLanguage(cookie);
+  if (chosen !== null) return chosen;
+  const hint = new URLSearchParams(search).get('lang');
+  return isLanguage(hint) ? hint : detectLanguage(preferred);
 }
 
 /** The `document.cookie` assignment that remembers `language` on `hostname`. */

@@ -3,6 +3,7 @@ import {
   chosenLanguageCookie,
   detectLanguage,
   formatShortDate,
+  initialLanguage,
   readChosenLanguage,
   type Catalog,
 } from './i18n.js';
@@ -39,6 +40,14 @@ assertEqual(
 assertEqual(readChosenLanguage('a=1; miai_lang=zh-Hans; b=2'), 'zh-Hans', 'reads the choice');
 assertEqual(readChosenLanguage('a=1'), null, 'no choice yet');
 assertEqual(readChosenLanguage('miai_lang=klingon'), null, 'an unknown value is no choice');
+
+const link = '?lang=ja&url=https%3A%2F%2Fexample.org%2F%3Flang%3Den';
+assertEqual(initialLanguage('miai_lang=zh-Hant', link, ['en']), 'zh-Hant', 'saved choice wins over the link');
+assertEqual(initialLanguage('', link, ['en']), 'ja', 'link wins over browser preference');
+assertEqual(initialLanguage('miai_lang=unknown', link, ['en']), 'ja', 'invalid cookie leaves the link in effect');
+for (const search of ['', '?lang=', '?lang=ko', '?url=https%3A%2F%2Fexample.org%2F%3Flang%3Den']) {
+  assertEqual(initialLanguage('', search, ['zh-CN']), 'zh-Hans', 'no supported hint in ' + search);
+}
 
 assertEqual(formatShortDate('2026-10-18', 'en'), 'Oct 18', 'English date');
 assertEqual(formatShortDate('2026-10-18', 'zh-Hans'), '10月18日', 'Chinese date');
